@@ -1,9 +1,9 @@
 class Solution:
     def minSubArrayLen(self, target: int, nums: list[int]) -> int:
+        currSum=0
+        n=len(nums)
         left=0
         ans=float('inf')
-        n=len(nums)
-        currSum=0
         for right in range(n):
             currSum+=nums[right]
             while currSum>=target:
