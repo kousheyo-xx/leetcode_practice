@@ -5,7 +5,7 @@
 #         self.next = next
 class Solution:
     def isPalindrome(self, head: ListNode | None) -> bool:
-        if not head.next:
+        if not head or not head.next:
             return True
         slow=head
         fast=head
@@ -27,3 +27,4 @@ class Solution:
             head=head.next
             prev=prev.next
         return True
+            
