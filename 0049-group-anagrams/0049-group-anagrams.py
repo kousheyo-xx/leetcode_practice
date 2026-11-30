@@ -1,14 +1,10 @@
 class Solution:
     def groupAnagrams(self, strs: list[str]) -> list[list[str]]:
-        grp={}
+        group={}
         for word in strs:
             key="".join(sorted(word))
-            if key in grp:
-                grp[key].append(word)
+            if key in group:
+                group[key].append(word)
             else:
-                grp[key]=[]
-                grp[key].append(word)
-        res=[]
-        for key in grp:
-            res.append(grp[key])
-        return res
+                group[key]=[word]
+        return list(group[key] for key in group)
