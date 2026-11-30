@@ -7,15 +7,17 @@ class Solution:
     def rotateRight(self, head: ListNode | None, k: int) -> ListNode | None:
         if not head or not head.next:
             return head
-        tail=head
         n=1
+        tail=head
         while tail and tail.next:
-            tail=tail.next
             n+=1
+            tail=tail.next
         tail.next=head
         k%=n
-        for _ in range(n-k):
+        for i in range(n-k):
             tail=tail.next
         head=tail.next
         tail.next=None
         return head
+        
+        
