@@ -9,7 +9,7 @@ class Solution:
             col=mid%n
             if matrix[row][col]==target:
                 return True
-            elif matrix[row][col]<target:
+            if matrix[row][col]<target:
                 low=mid+1
             else:
                 high=mid-1
