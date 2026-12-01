@@ -1,7 +1,7 @@
 class Solution:
     def fourSum(self, nums: list[int], target: int) -> list[list[int]]:
-        nums.sort()
         n=len(nums)
+        nums.sort()
         res=[]
         for i in range(n-3):
             if i>0 and nums[i]==nums[i-1]:
