@@ -2,8 +2,8 @@ class Solution:
     def subarraysDivByK(self, nums: list[int], k: int) -> int:
         n=len(nums)
         preSum={0:1}
-        currSum=0
         count=0
+        currSum=0
         for i in range(n):
             currSum+=nums[i]
             rem=currSum%k
