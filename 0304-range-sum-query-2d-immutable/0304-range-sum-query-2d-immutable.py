@@ -3,7 +3,7 @@ class NumMatrix:
     def __init__(self, matrix: list[list[int]]):
         row=len(matrix)
         col=len(matrix[0])
-        self.preSum=[[0]*(col+1) for _ in range (row+1)]
+        self.preSum=[[0]*(col+1) for _ in range(row+1)]
         for i in range(1,row+1):
             prefix=0
             for j in range(1,col+1):
@@ -13,11 +13,10 @@ class NumMatrix:
 
     def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:
         bottomRight=self.preSum[row2+1][col2+1]
-        left=self.preSum[row1][col2+1]
-        top=self.preSum[row2+1][col1]
+        left=self.preSum[row2+1][col1]
+        top=self.preSum[row1][col2+1]
         topLeft=self.preSum[row1][col1]
         return bottomRight-left-top+topLeft
-
 
 # Your NumMatrix object will be instantiated and called as such:
 # obj = NumMatrix(matrix)
