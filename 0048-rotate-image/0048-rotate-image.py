@@ -3,12 +3,11 @@ class Solution:
         """
         Do not return anything, modify matrix in-place instead.
         """
-        m=len(matrix)
-        n=len(matrix[0])
-        for i in range(m):
-            for j in range(n):
-                if j>i:
-                    matrix[i][j],matrix[j][i]=matrix[j][i],matrix[i][j]
-        for i in range(m):
-            for j in range(n//2):
-                matrix[i][j],matrix[i][n-j-1]=matrix[i][n-j-1],matrix[i][j]
+        row=len(matrix)
+        col=len(matrix[0])
+        for i in range(row):
+            for j in range(i+1,col):
+                matrix[i][j],matrix[j][i]=matrix[j][i],matrix[i][j]
+        for i in range(row):
+            for j in range(col//2):
+                matrix[i][j],matrix[i][col-j-1]=matrix[i][col-j-1],matrix[i][j]
