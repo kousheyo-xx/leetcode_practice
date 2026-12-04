@@ -15,13 +15,6 @@ class Solution:
                 temp.next=list2
                 list2=list2.next
             temp=temp.next
-        while list1:
-            temp.next=list1
-            list1=list1.next
-            temp=temp.next
-        while list2:
-            temp.next=list2
-            list2=list2.next
-            temp=temp.next
+        temp.next=list1 if list1 else list2
         return dummy.next
             
