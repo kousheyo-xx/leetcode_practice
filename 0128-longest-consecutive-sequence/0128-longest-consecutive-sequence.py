@@ -4,10 +4,10 @@ class Solution:
         ans=0
         for num in nums:
             if num-1 not in nums:
-                elm=num
                 curr=0
+                elm=num
                 while elm in nums:
                     curr+=1
                     elm+=1
-                ans=max(ans,curr)
+                ans=max(curr,ans)
         return ans
