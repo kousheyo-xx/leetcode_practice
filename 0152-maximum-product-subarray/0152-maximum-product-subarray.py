@@ -6,7 +6,7 @@ class Solution:
         for i in range(1,n):
             tempMin=minProd
             tempMax=maxProd
-            minProd=min(tempMin*nums[i],tempMax*nums[i],nums[i])
-            maxProd=max(tempMax*nums[i],tempMin*nums[i],nums[i])
+            minProd=min(nums[i],tempMin*nums[i],tempMax*nums[i])
+            maxProd=max(nums[i],tempMax*nums[i],tempMin*nums[i])
             ans=max(ans,maxProd)
         return ans
