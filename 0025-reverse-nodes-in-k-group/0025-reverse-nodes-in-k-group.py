@@ -5,17 +5,17 @@
 #         self.next = next
 class Solution:
     def reverseKGroup(self, head: ListNode | None, k: int) -> ListNode | None:
-        newGroup=head
+        kGroup=head
         for _ in range(k):
-            if not newGroup:
+            if not kGroup:
                 return head
-            newGroup=newGroup.next
+            kGroup=kGroup.next
+        prev=kGroup
         temp=head
-        prev=newGroup
-        while temp is not newGroup:
+        while temp is not kGroup:
             nxt=temp.next
             temp.next=prev
             prev=temp
             temp=nxt
-        head.next=self.reverseKGroup(newGroup,k)
+        head.next=self.reverseKGroup(kGroup,k)
         return prev
