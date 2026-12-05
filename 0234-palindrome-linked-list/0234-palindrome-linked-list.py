@@ -7,8 +7,7 @@ class Solution:
     def isPalindrome(self, head: ListNode | None) -> bool:
         if not head or not head.next:
             return True
-        slow=head
-        fast=head
+        slow,fast=head,head
         prev=None
         while fast and fast.next:
             prev=slow
@@ -21,10 +20,9 @@ class Solution:
             slow.next=prev
             prev=slow
             slow=nxt
-        while head and prev:
-            if head.val!=prev.val:
+        while prev and head:
+            if prev.val!=head.val:
                 return False
-            head=head.next
             prev=prev.next
+            head=head.next
         return True
-            
