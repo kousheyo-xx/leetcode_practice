@@ -5,7 +5,7 @@
 #         self.next = next
 class Solution:
     def mergeKLists(self, lists: list[ListNode | None]) -> ListNode | None:
-        if not lists:
+        if len(lists)<1:
             return None
         while len(lists)>=2:
             merged=[]
@@ -15,7 +15,6 @@ class Solution:
                 merged.append(self.mergeSort(list1,list2))
             lists=merged
         return lists[0]
-
 
     def mergeSort(self,list1,list2):
         dummy=ListNode(0,None)
