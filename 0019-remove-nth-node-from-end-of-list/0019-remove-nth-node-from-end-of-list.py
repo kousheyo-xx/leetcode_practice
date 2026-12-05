@@ -6,8 +6,7 @@
 class Solution:
     def removeNthFromEnd(self, head: ListNode | None, n: int) -> ListNode | None:
         dummy=ListNode(0,head)
-        slow=dummy
-        fast=dummy
+        slow,fast=dummy,dummy
         for _ in range(n):
             fast=fast.next
         while fast and fast.next:
