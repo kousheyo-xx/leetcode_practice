@@ -14,10 +14,10 @@ class Solution:
             fast=fast.next.next
             if slow is fast:
                 break
-        if not fast or not fast.next:
-            return None
-        slow=head
-        while slow is not fast:
-            slow=slow.next
-            fast=fast.next
-        return slow
+        if slow is fast:
+            slow=head
+            while slow is not fast:
+                slow=slow.next
+                fast=fast.next
+            return slow
+        return None
