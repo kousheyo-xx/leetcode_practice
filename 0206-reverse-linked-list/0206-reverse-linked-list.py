@@ -8,9 +8,10 @@ class Solution:
         if not head or not head.next:
             return head
         prev=None
-        while head:
-            nxt=head.next
-            head.next=prev
-            prev=head
-            head=nxt
+        slow=head
+        while slow:
+            nxt=slow.next
+            slow.next=prev
+            prev=slow
+            slow=nxt
         return prev
