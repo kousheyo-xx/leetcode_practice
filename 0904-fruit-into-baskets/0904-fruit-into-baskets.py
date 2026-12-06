@@ -2,8 +2,8 @@ class Solution:
     def totalFruit(self, fruits: list[int]) -> int:
         fruitMap={}
         n=len(fruits)
-        ans=0
         left=0
+        ans=0
         for right in range(n):
             fruitMap[fruits[right]]=fruitMap.get(fruits[right],0)+1
             while len(fruitMap)>2:
