@@ -1,15 +1,15 @@
 class Solution:
     def trap(self, height: list[int]) -> int:
-        i,j=0,len(height)-1
-        leftMax,rightMax=height[i],height[j]
+        left,right=0,len(height)-1
+        leftMax,rightMax=height[left],height[right]
         water=0
-        while i<=j:
-            if height[i]<height[j]:
-                leftMax=max(leftMax,height[i])
-                water+=leftMax-height[i]
-                i+=1
+        while left<=right:
+            if height[left]<height[right]:
+                leftMax=max(leftMax,height[left])
+                water+=leftMax-height[left]
+                left+=1
             else:
-                rightMax=max(rightMax,height[j])
-                water+=rightMax-height[j]
-                j-=1
+                rightMax=max(rightMax,height[right])
+                water+=rightMax-height[right]
+                right-=1
         return water
