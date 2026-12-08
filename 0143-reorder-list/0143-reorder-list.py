@@ -33,4 +33,3 @@ class Solution:
             head=temp1
             prev.next=head
             prev=temp2
-        
