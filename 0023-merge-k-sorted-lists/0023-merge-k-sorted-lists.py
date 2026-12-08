@@ -5,18 +5,18 @@
 #         self.next = next
 class Solution:
     def mergeKLists(self, lists: list[ListNode | None]) -> ListNode | None:
-        if len(lists)<1:
+        if not lists:
             return None
-        while len(lists)>=2:
+        while len(lists)>1:
             merged=[]
             for i in range(0,len(lists),2):
                 list1=lists[i]
                 list2=lists[i+1] if i+1<len(lists) else None
-                merged.append(self.mergeSort(list1,list2))
+                merged.append(self.mergeList(list1,list2))
             lists=merged
         return lists[0]
 
-    def mergeSort(self,list1,list2):
+    def mergeList(self,list1,list2):
         dummy=ListNode(0,None)
         temp=dummy
         while list1 and list2:
