@@ -10,11 +10,10 @@ class NumMatrix:
                 prefix+=matrix[i-1][j-1]
                 above=self.preSum[i-1][j]
                 self.preSum[i][j]=prefix+above
-
     def sumRegion(self, row1: int, col1: int, row2: int, col2: int) -> int:
         bottomRight=self.preSum[row2+1][col2+1]
-        left=self.preSum[row2+1][col1]
         top=self.preSum[row1][col2+1]
+        left=self.preSum[row2+1][col1]
         topLeft=self.preSum[row1][col1]
         return bottomRight-left-top+topLeft
 
