@@ -1,7 +1,7 @@
 class Solution:
     def spiralOrder(self, matrix: list[list[int]]) -> list[int]:
-        top,left=0,0
-        right,bottom=len(matrix[0])-1,len(matrix)-1
+        top,bottom=0,len(matrix)-1
+        left,right=0,len(matrix[0])-1
         res=[]
         while top<=bottom and left<=right:
             for j in range(left,right+1):
