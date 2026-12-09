@@ -7,28 +7,28 @@ class Solution:
     def sortList(self, head: ListNode | None) -> ListNode | None:
         if not head or not head.next:
             return head
-        mid=head
-        fast=head
+        slow,fast=head,head
         prev=None
         while fast and fast.next:
-            prev=mid
-            mid=mid.next
+            prev=slow
+            slow=slow.next
             fast=fast.next.next
         prev.next=None
         head=self.sortList(head)
-        mid=self.sortList(mid)
-        return self.mergeSort(head,mid)
-    
-    def mergeSort(self,head,mid):
+        slow=self.sortList(slow)
+        return self.mergeSort(head,slow)
+        
+
+    def mergeSort(self,list1,list2):
         dummy=ListNode(0,None)
         temp=dummy
-        while head and mid:
-            if head.val<=mid.val:
-                temp.next=head
-                head=head.next
+        while list1 and list2:
+            if list1.val<=list2.val:
+                temp.next=list1
+                list1=list1.next
             else:
-                temp.next=mid
-                mid=mid.next
+                temp.next=list2
+                list2=list2.next
             temp=temp.next
-        temp.next=head if head else mid
+        temp.next=list1 if list1 else list2
         return dummy.next
