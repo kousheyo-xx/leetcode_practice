@@ -5,7 +5,7 @@ class Solution:
         while i<n:
             if nums[i]>0:
                 correct=nums[i]-1
-                if correct<n and nums[correct]!=nums[i]:
+                if correct<n and nums[i]!=nums[correct]:
                     nums[i],nums[correct]=nums[correct],nums[i]
                 else:
                     i+=1
