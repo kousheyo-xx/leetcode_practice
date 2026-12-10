@@ -3,7 +3,7 @@ class Solution:
         i,j=0,len(height)-1
         area,maxArea=0,0
         while i<j:
-            area=(j-i)*min(height[i],height[j])
+            area=min(height[i],height[j])*(j-i)
             maxArea=max(area,maxArea)
             if height[i]<height[j]:
                 i+=1
