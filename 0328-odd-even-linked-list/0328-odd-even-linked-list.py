@@ -8,14 +8,11 @@ class Solution:
         if not head or not head.next:
             return head
         odd,even=head,head.next
-        o,e=odd,even
-        while o and e:
-            if not e.next:
-                break
-            o.next=e.next
-            o=o.next
-            e.next=o.next
-            e=e.next
-        o.next=even
+        tempO,tempE=odd,even
+        while tempE and tempE.next:
+            tempO.next=tempE.next
+            tempO=tempO.next
+            tempE.next=tempO.next
+            tempE=tempE.next
+        tempO.next=even
         return odd
-            
