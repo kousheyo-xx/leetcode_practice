@@ -22,8 +22,9 @@ class Solution:
                 temp.next.random=temp.random.next
             temp=temp.next.next
         copyHead=head.next
-        temp=copyHead
-        while temp and temp.next:
-            temp.next=temp.next.next
-            temp=temp.next
+        copy=copyHead
+        while copy.next and copy.next.next:
+            copy.next=copy.next.next
+            copy=copy.next
         return copyHead
+
