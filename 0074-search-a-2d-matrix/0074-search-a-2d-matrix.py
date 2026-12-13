@@ -1,7 +1,6 @@
 class Solution:
     def searchMatrix(self, matrix: list[list[int]], target: int) -> bool:
-        m=len(matrix)
-        n=len(matrix[0])
+        m,n=len(matrix),len(matrix[0])
         low,high=0,(m*n)-1
         while low<=high:
             mid=low+((high-low)//2)
