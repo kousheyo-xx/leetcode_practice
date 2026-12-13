@@ -1,7 +1,7 @@
 class Solution:
     def lengthOfLongestSubstring(self, s: str) -> int:
-        seen=set()
         n=len(s)
+        seen=set()
         left=0
         ans=0
         for right in range(n):
