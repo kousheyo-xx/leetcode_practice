@@ -3,5 +3,5 @@ class Solution:
         seen={}
         for i,num in enumerate(nums):
             if target-num in seen:
-                return [i,seen[target-num]]
-            seen[num]=seen.get(num,i)
+                return [seen[target-num],i]
+            seen[num]=i
