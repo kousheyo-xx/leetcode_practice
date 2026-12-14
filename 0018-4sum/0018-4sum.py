@@ -12,8 +12,7 @@ class Solution:
                 k=j+1
                 l=n-1
                 while k<l:
-                    currSum=nums[i]+nums[j]+nums[k]+nums[l]
-                    if currSum==target:
+                    if nums[i]+nums[j]+nums[k]+nums[l]==target:
                         res.append([nums[i],nums[j],nums[k],nums[l]])
                         k+=1
                         l-=1
@@ -21,8 +20,8 @@ class Solution:
                             k+=1
                         while k<l and nums[l]==nums[l+1]:
                             l-=1
-                    elif currSum<target:
-                        k+=1
-                    else:
+                    elif nums[i]+nums[j]+nums[k]+nums[l]>target:
                         l-=1
+                    else:
+                        k+=1
         return res
