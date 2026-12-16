@@ -3,13 +3,12 @@ class Solution:
         stack=[]
         for d in num:
             d=int(d)
-            while stack and k>0 and d<stack[-1]:
+            while stack and d<stack[-1] and k>0:
                 stack.pop()
                 k-=1
             stack.append(d)
-        while k>0:
-            if stack:
-                stack.pop()
+        while k>0 and stack:
+            stack.pop()
             k-=1
-        res=''.join(str(d) for d in stack).lstrip('0')
+        res= ''.join(str(d) for d in stack).lstrip('0')
         return res if res else '0'
