@@ -1,8 +1,9 @@
 class Solution:
     def longestOnes(self, nums: list[int], k: int) -> int:
         n=len(nums)
-        ans,left=0,0
+        left=0
         zeroCount=0
+        ans=0
         for right in range(n):
             if nums[right]==0:
                 zeroCount+=1
