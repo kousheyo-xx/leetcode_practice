@@ -13,6 +13,6 @@ class Solution:
             while stack and s[i]<stack[-1] and freq[stack[-1]]>0:
                 rem=stack.pop()
                 seen.remove(rem)
-            stack.append(s[i])
             seen.add(s[i])
+            stack.append(s[i])
         return ''.join(stack)
