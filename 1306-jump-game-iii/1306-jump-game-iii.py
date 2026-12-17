@@ -1,13 +1,15 @@
 class Solution:
     def canReach(self, arr: list[int], start: int) -> bool:
         self.n=len(arr)
-        return self.jump(arr,start)
+        self.arr=arr
+        return self.dfs(start)
 
-    def jump(self,arr,i):
-        if (i<0 or i>=self.n or arr[i]==-1):
+    def dfs(self,i):
+        if i<0 or i>=self.n or self.arr[i]==-1:
             return False
-        if arr[i]==0:
+        if self.arr[i]==0:
             return True
-        r=arr[i]
-        arr[i]=-1
-        return (self.jump(arr,i-r) or self.jump(arr,i+r))
+        jump=self.arr[i]
+        self.arr[i]=-1
+        return (self.dfs(i-jump) or self.dfs(i+jump))
+        
