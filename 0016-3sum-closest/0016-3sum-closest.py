@@ -3,9 +3,7 @@ class Solution:
         n=len(nums)
         nums.sort()
         bestSum=nums[0]+nums[1]+nums[2]
-        for i in range(n):
-            if i>0 and nums[i]==nums[i-1]:
-                continue
+        for i in range(n-2):
             j=i+1
             k=n-1
             while j<k:
@@ -19,3 +17,5 @@ class Solution:
                 else:
                     k-=1
         return bestSum
+
+            
