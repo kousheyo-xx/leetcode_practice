@@ -1,9 +1,9 @@
 class Solution:
     def canJump(self, nums: list[int]) -> bool:
         n=len(nums)
-        maxJump=0
+        maxJump=nums[0]
         for i in range(n):
             if i>maxJump:
                 return False
-            maxJump=max(maxJump,i+nums[i])
+            maxJump=max(i+nums[i],maxJump)
         return True
