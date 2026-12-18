@@ -1,15 +1,13 @@
 class Solution:
     def climbStairs(self, n: int) -> int:
         memo={}
-
-        def climb(n):
-            if n==0:
+        def climb(i):
+            if i==0:
                 return 1
-            if n<0:
+            if i<0:
                 return 0
-            if n in memo:
-                return memo[n]
-            memo[n]=climb(n-1)+climb(n-2)
-            return memo[n]
-            
+            if i in memo:
+                return memo[i]
+            memo[i]=climb(i-1)+climb(i-2)
+            return memo[i]
         return climb(n)
