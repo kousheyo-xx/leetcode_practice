@@ -5,6 +5,8 @@
 #         self.next = next
 class Solution:
     def reverseKGroup(self, head: ListNode | None, k: int) -> ListNode | None:
+        if not head or not head.next:
+            return head
         kGroup=head
         for _ in range(k):
             if not kGroup:
