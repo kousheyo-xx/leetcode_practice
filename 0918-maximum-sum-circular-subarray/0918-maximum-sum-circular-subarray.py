@@ -1,14 +1,14 @@
 class Solution:
     def maxSubarraySumCircular(self, nums: list[int]) -> int:
-        n=len(nums)
         total=sum(nums)
-        currMin,currMax=nums[0],nums[0]
-        minSum,maxSum=currMin,currMax
+        maxSum,minSum=nums[0],nums[0]
+        tempMin,tempMax=nums[0],nums[0]
+        n=len(nums)
         for i in range(1,n):
-            currMin=min(currMin+nums[i],nums[i])
-            currMax=max(currMax+nums[i],nums[i])
-            minSum=min(currMin,minSum)
-            maxSum=max(currMax,maxSum)
-        if maxSum<0:
+            tempMin=min(nums[i],tempMin+nums[i])
+            tempMax=max(nums[i],tempMax+nums[i])
+            maxSum=max(tempMax,maxSum)
+            minSum=min(tempMin,minSum)
+        if maxSum<=0:
             return maxSum
-        return max(maxSum,total-minSum)
+        return max(maxSum,total-minSum)            
