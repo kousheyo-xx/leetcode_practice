@@ -3,10 +3,11 @@ class Solution:
         if sum(cost)>sum(gas):
             return -1
         n=len(gas)
-        tank,st=0,0
-        for i in range(n):
-            if tank<0:
+        start=0
+        tank=gas[0]-cost[0]
+        for i in range(1,n):
+            if tank<=0:
+                start=i
                 tank=0
-                st=i
             tank+=gas[i]-cost[i]
-        return st
+        return start
