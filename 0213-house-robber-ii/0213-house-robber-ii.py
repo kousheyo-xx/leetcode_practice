@@ -1,21 +1,18 @@
 class Solution:
     def rob(self, nums: list[int]) -> int:
-        if len(nums)==1:
+        n=len(nums)
+        if n==1:
             return nums[0]
-        
-        def robHouse(nums):
+        def helper(arr):
+            n=len(arr)
             memo={}
-                
-            def dp(n):
-                if n<0:
+            def dfs(i):
+                if i in memo:
+                    return memo[i]
+                if i>=n:
                     return 0
-                if n in memo:
-                    return memo[n]
-                memo[n]=max(nums[n]+dp(n-2),dp(n-1))
-                return memo[n]
-            return dp(len(nums)-1)
-
-        ans=max(robHouse(nums[:-1]),robHouse(nums[1:]))
-        return ans
-
-
+                memo[i]=max(arr[i]+dfs(i+2),dfs(i+1))
+                return memo[i]
+            return dfs(0)
+        
+        return max(helper(nums[:n-1]),helper(nums[1:]))
