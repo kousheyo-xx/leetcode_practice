@@ -5,9 +5,9 @@
 #         self.next = next
 class Solution:
     def mergeKLists(self, lists: list[ListNode | None]) -> ListNode | None:
-        if not lists:
+        if len(lists)==0:
             return None
-        while len(lists)>1:
+        while len(lists)>=2:
             merged=[]
             for i in range(0,len(lists),2):
                 list1=lists[i]
