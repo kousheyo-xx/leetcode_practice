@@ -10,7 +10,8 @@ class Solution:
         """
         if not head or not head.next:
             return head
-        slow,fast=head,head
+        slow=head
+        fast=head
         prev=None
         while fast and fast.next:
             prev=slow
@@ -26,10 +27,12 @@ class Solution:
             slow.next=prev
             prev=slow
             slow=nxt
-        while head and prev:
-            temp1=head.next
-            temp2=prev.next
-            head.next=prev
-            head=temp1
-            prev.next=head
-            prev=temp2
+        temp=head
+        while temp and prev:
+            t1=temp.next
+            t2=prev.next
+            temp.next=prev
+            temp=t1
+            prev.next=temp
+            prev=t2
+        return head
