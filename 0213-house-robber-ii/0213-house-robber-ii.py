@@ -4,8 +4,8 @@ class Solution:
         if n==1:
             return nums[0]
         def helper(arr):
-            n=len(arr)
             memo={}
+            n=len(arr)
             def dfs(i):
                 if i in memo:
                     return memo[i]
@@ -14,5 +14,4 @@ class Solution:
                 memo[i]=max(arr[i]+dfs(i+2),dfs(i+1))
                 return memo[i]
             return dfs(0)
-        
         return max(helper(nums[:n-1]),helper(nums[1:]))
