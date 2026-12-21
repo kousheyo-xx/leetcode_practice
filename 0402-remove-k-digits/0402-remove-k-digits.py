@@ -1,14 +1,15 @@
 class Solution:
     def removeKdigits(self, num: str, k: int) -> str:
         stack=[]
-        for d in num:
-            d=int(d)
-            while stack and d<stack[-1] and k>0:
+        for ch in num:
+            while stack and stack[-1]>ch and k>0:
                 stack.pop()
                 k-=1
-            stack.append(d)
-        while k>0 and stack:
-            stack.pop()
+            stack.append(ch)
+        while k>0:
+            if stack:
+                stack.pop()
             k-=1
-        res= ''.join(str(d) for d in stack).lstrip('0')
+        res= ''.join(stack).lstrip('0')
         return res if res else '0'
+        
