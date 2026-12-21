@@ -8,6 +8,4 @@ class Solution:
         sMap={}
         for ch in s:
             sMap[ch]=sMap.get(ch,0)+1
-        if sMap!=tMap:
-            return False
-        return True
+        return tMap==sMap
