@@ -4,6 +4,13 @@ class Solution:
         jobs=[[startTime[i],endTime[i],profit[i]] for i in range(n)]
         jobs.sort(key=lambda x:x[0])
         memo={}
+        def dfs(i):
+            if i in memo:
+                return memo[i]
+            if i>=n:
+                return 0
+            memo[i]=max(jobs[i][2]+dfs(binarySearch(jobs[i][1])),dfs(i+1))
+            return memo[i]
 
         def binarySearch(target):
             low,high=0,n
@@ -13,14 +20,6 @@ class Solution:
                     high=mid
                 else:
                     low=mid+1
-            return low
-        
-        def dfs(i):
-            if i in memo:
-                return memo[i]
-            if i>=n:
-                return 0
-            memo[i]=max(jobs[i][2]+dfs(binarySearch(jobs[i][1])),dfs(i+1))
-            return memo[i]
+            return high
 
         return dfs(0)
