@@ -13,12 +13,14 @@ class Solution:
             prev=slow
             slow=slow.next
             fast=fast.next.next
+        if fast:
+            prev=slow
+            slow=slow.next
         prev.next=None
         head=self.sortList(head)
         slow=self.sortList(slow)
-        return self.mergeSort(head,slow)
-        
-
+        head=self.mergeSort(head,slow)
+        return head
     def mergeSort(self,list1,list2):
         dummy=ListNode(0,None)
         temp=dummy
