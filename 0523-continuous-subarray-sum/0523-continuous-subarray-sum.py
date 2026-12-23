@@ -1,7 +1,7 @@
 class Solution:
     def checkSubarraySum(self, nums: list[int], k: int) -> bool:
-        preSum={0:-1}
         n=len(nums)
+        preSum={0:-1}
         currSum=0
         for i in range(n):
             currSum+=nums[i]
