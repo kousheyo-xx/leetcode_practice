@@ -14,15 +14,14 @@ class Solution:
             slow=slow.next
             fast=fast.next.next
         prev.next=None
-        prev=None
         while slow:
             nxt=slow.next
             slow.next=prev
             prev=slow
             slow=nxt
-        while prev and head:
-            if prev.val!=head.val:
+        while head and prev:
+            if head.val!=prev.val:
                 return False
-            prev=prev.next
             head=head.next
+            prev=prev.next
         return True
