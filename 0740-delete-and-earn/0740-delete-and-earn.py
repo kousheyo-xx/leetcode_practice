@@ -2,15 +2,13 @@ class Solution:
     def deleteAndEarn(self, nums: list[int]) -> int:
         freq=Counter(nums)
         nums=sorted(list(set(nums)))
-        earn1,earn2=0,0
         n=len(nums)
-        for i in range(n):
-            pts=nums[i]*freq[nums[i]]
-            if i>0 and nums[i]==nums[i-1]+1:
-                temp=earn2
-                earn2=max(pts+earn1,earn2)
-                earn1=temp
+        dp=[0]*(n+1)
+        dp[1]=nums[0]*freq[nums[0]]
+        for i in range(2,n+1):
+            pts=nums[i-1]*freq[nums[i-1]]
+            if nums[i-1]==nums[i-2]+1:
+                dp[i]=max(dp[i-2]+pts,dp[i-1])
             else:
-                earn1=earn2
-                earn2+=pts
-        return earn2
+                dp[i]=dp[i-1]+pts
+        return dp[n]
