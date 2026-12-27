@@ -7,12 +7,13 @@ class Solution:
     def oddEvenList(self, head: ListNode | None) -> ListNode | None:
         if not head or not head.next:
             return head
-        odd,even=head,head.next
-        tempO,tempE=odd,even
-        while tempE and tempE.next:
-            tempO.next=tempE.next
-            tempO=tempO.next
-            tempE.next=tempO.next
-            tempE=tempE.next
-        tempO.next=even
-        return odd
+        oddHead=head
+        evenHead=head.next
+        odd,even=oddHead,evenHead
+        while even and even.next:
+            odd.next=even.next
+            odd=odd.next
+            even.next=odd.next
+            even=even.next
+        odd.next=evenHead
+        return oddHead
