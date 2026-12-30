@@ -13,7 +13,7 @@ class Solution:
             return head
         temp=head
         while temp:
-            copy=Node(temp.val,temp.next,None)
+            copy=Node(temp.val,temp.next)
             temp.next=copy
             temp=copy.next
         temp=head
@@ -23,8 +23,7 @@ class Solution:
             temp=temp.next.next
         copyHead=head.next
         copy=copyHead
-        while copy.next and copy.next.next:
+        while copy and copy.next:
             copy.next=copy.next.next
             copy=copy.next
         return copyHead
-
