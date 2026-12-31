@@ -1,15 +1,14 @@
 class Solution:
     def canPartition(self, nums: list[int]) -> bool:
-        if sum(nums)%2!=0:
-            return False
         n=len(nums)
+        total=sum(nums)
+        if total%2!=0:
+            return False
+        target=total/2
         seen={0}
-        target=sum(nums)/2
-        for i in range (n):
-            new={s+nums[i] for s in seen}
-            seen.update(new)
-            if target in seen:
+        for i in range(n):
+            newSeen={s+nums[i] for s in seen}
+            if target in newSeen:
                 return True
+            seen.update(newSeen)
         return False
-
-
