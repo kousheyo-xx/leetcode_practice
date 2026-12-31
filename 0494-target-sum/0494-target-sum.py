@@ -3,9 +3,9 @@ class Solution:
         seen={0:1}
         n=len(nums)
         for i in range(n):
-            temp={}
-            for num in seen:
-                temp[num+nums[i]]=temp.get(num+nums[i],0)+seen[num]
-                temp[num-nums[i]]=temp.get(num-nums[i],0)+seen[num]
-            seen=temp
+            newSeen={}
+            for s,count in seen.items():
+                newSeen[s+nums[i]]=newSeen.get(s+nums[i],0)+count
+                newSeen[s-nums[i]]=newSeen.get(s-nums[i],0)+count
+            seen=newSeen
         return seen.get(target,0)
