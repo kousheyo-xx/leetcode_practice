@@ -1,16 +1,15 @@
 class Solution:
     def smallestSubsequence(self, s: str) -> str:
-        seen=set()
+        n=len(s)
         stack=[]
-        freq={}
-        for ch in s:
-            freq[ch]=freq.get(ch,0)+1
-        for ch in s:
-            freq[ch]-=1
-            if ch in seen:
+        freq=Counter(s)
+        seen=set()
+        for i in range(n):
+            freq[s[i]]-=1
+            if s[i] in seen:
                 continue
-            while stack and stack[-1]>ch and freq[stack[-1]]>0:
+            while stack and s[i]<stack[-1] and freq[stack[-1]]>0:
                 seen.remove(stack.pop())
-            stack.append(ch)
-            seen.add(ch)
+            seen.add(s[i])
+            stack.append(s[i])
         return ''.join(stack)
