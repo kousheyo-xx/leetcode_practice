@@ -4,8 +4,8 @@ class Solution:
         n=len(nums)
         for i in range(n):
             newSeen={}
-            for s,count in seen.items():
-                newSeen[s+nums[i]]=newSeen.get(s+nums[i],0)+count
-                newSeen[s-nums[i]]=newSeen.get(s-nums[i],0)+count
+            for s,val in seen.items():
+                newSeen[s+nums[i]]=newSeen.get(s+nums[i],0)+val
+                newSeen[s-nums[i]]=newSeen.get(s-nums[i],0)+val
             seen=newSeen
         return seen.get(target,0)
